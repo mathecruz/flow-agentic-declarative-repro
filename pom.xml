@@ -12,9 +12,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
-        <quarkus.platform.version>3.40.1.1</quarkus.platform.version>
-        <io.quarkiverse.flow.version>1.4.0</io.quarkiverse.flow.version>
-        <io.quarkiverse.langchain4j.version>1.15.1</io.quarkiverse.langchain4j.version>
+        <quarkus.platform.version>4.0.1</quarkus.platform.version>
+        <io.quarkiverse.flow.version>2.0.0-SNAPSHOT</io.quarkiverse.flow.version>
+        <io.quarkiverse.langchain4j.version>2.0.0</io.quarkiverse.langchain4j.version>
         <org.wiremock.version>3.13.2</org.wiremock.version>
     </properties>
 
@@ -64,7 +64,7 @@
 
         <dependency>
             <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-junit5</artifactId>
+            <artifactId>quarkus-junit</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
