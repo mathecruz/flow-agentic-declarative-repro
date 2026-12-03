@@ -31,13 +31,6 @@ git checkout 79d43b25  # Fix_#1171
 ./mvnw install -pl bom,langchain4j/deployment -am -DskipTests
 ```
 
-> [!WARNING]
-> Do not use the published `io.quarkiverse.flow:*:2.0.0-SNAPSHOT` from the Maven Central snapshots repository.
-> It is built from `quarkiverse/quarkus-flow` `main`, which is still on Quarkus 3 and the
-> `io.serverlessworkflow` packages, so this branch does not compile against it. Run the branch with `-nsu`
-> (`--no-snapshot-updates`) so Maven keeps the snapshot you built locally instead of replacing it with a newer
-> remote one.
-
 ## Run
 
 ```shell
