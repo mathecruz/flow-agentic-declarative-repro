@@ -14,17 +14,35 @@ still runs on Quarkus Flow, so the Flow integration itself works: only the decla
 | `quarkus-flow-1.4.0` | `1.4.0` | `3.40.1.1` | `1.15.1` | `1.23.0-beta33` | both tests pass |
 | `quarkus-flow-2.0.0-SNAPSHOT` | `2.0.0-SNAPSHOT` | `4.0.1` | `2.0.0` | `1.24.0-beta34` | declarative test fails |
 
-`2.0.0-SNAPSHOT` is not published: build it from the Quarkus Flow `Fix_#1171` branch first
-(`./mvnw install -pl bom,langchain4j/deployment -am -DskipTests`).
-
 The only differences between the branches are the versions in `pom.xml` and the package of the Flow
 `WorkflowExecutionListener` (`io.serverlessworkflow.impl.lifecycle` → `cloud.openworkflow.sdk.impl.lifecycle`).
+
+## Build Quarkus Flow 2.0.0-SNAPSHOT first
+
+The `quarkus-flow-2.0.0-SNAPSHOT` branch needs Quarkus Flow on Quarkus 4 / LangChain4j 1.24. That
+migration ([#1171](https://github.com/quarkiverse/quarkus-flow/issues/1171)) only exists on the
+[`fjtirado/quarkus-flow` `Fix_#1171`](https://github.com/fjtirado/quarkus-flow/tree/Fix_%231171) branch, so build
+and install it into your local Maven repository first. Use the fixed commit below: the branch may still change.
+
+```shell
+git clone https://github.com/fjtirado/quarkus-flow.git
+cd quarkus-flow
+git checkout 79d43b25  # Fix_#1171
+./mvnw install -pl bom,langchain4j/deployment -am -DskipTests
+```
+
+> [!WARNING]
+> Do not use the published `io.quarkiverse.flow:*:2.0.0-SNAPSHOT` from the Maven Central snapshots repository.
+> It is built from `quarkiverse/quarkus-flow` `main`, which is still on Quarkus 3 and the
+> `io.serverlessworkflow` packages, so this branch does not compile against it. Run the branch with `-nsu`
+> (`--no-snapshot-updates`) so Maven keeps the snapshot you built locally instead of replacing it with a newer
+> remote one.
 
 ## Run
 
 ```shell
-git switch quarkus-flow-1.4.0          && ./mvnw test   # passes
-git switch quarkus-flow-2.0.0-SNAPSHOT && ./mvnw test   # declarative test fails
+git switch quarkus-flow-1.4.0          && ./mvnw test        # passes
+git switch quarkus-flow-2.0.0-SNAPSHOT && ./mvnw -nsu test   # declarative test fails
 ```
 
 No real model is called: `OllamaMock` (WireMock) answers every chat request.
